@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🔐 SecureChat Web</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="chat-container">
+        <h2>SecureChat 💬</h2>
+        <div id="messages"></div>
+        <input id="message" type="text" placeholder="Écris un message..." autocomplete="off">
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+    <script>
+        const FERNET_KEY = "{{ fernet_key }}";  // ← Injecté depuis Flask
+    </script>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
